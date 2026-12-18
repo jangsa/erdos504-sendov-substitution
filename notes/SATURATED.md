@@ -12,6 +12,10 @@ The proof uses no enumeration. The key step for four ticks is to remove
 the apex from the sign test and use betweenness to pair three labels with
 one bit.
 
+For a related treatment of high weights in planar configurations, see
+Hamilton et al., [HighEnd](https://github.com/hamiltoneyeinc/erdos504-lean/tree/a0f6c9d307c52d201c2ae660c332c254412e5a05/advancements-202612/campaign5/e4/HighEnd).
+The argument below works directly with the discrete directions.
+
 ## Setup
 
 By Theorem 5.2 of the paper a narrow center suffices. Exclude this case.

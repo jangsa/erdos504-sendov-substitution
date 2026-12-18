@@ -13,6 +13,13 @@ The two results are
 These are partial results for Erdős #504. The general second band remains open.
 The finite parts rely on SAT solvers. There is no Lean certificate for them.
 
+**Prior work.** [metavert-io's version 2.0.0](https://github.com/metavert-io/erdos-504/blob/main/README.md)
+appeared on 10 December 2026, before this computation. Its [proof](https://github.com/metavert-io/erdos-504/blob/main/note/NOTE.md)
+already gives all four bounds at width fifteen, including 57 for grade five,
+and checks its SAT proofs with `cake_lpr`. Here we give an independent
+verification with 1,850 grade-five rows in this repository's ray format.
+Our verifier trusts the SAT solver's answers.
+
 ## The finite bound
 
 At each point, extend the set of its outgoing rays to an inclusion-maximal
@@ -39,7 +46,7 @@ enumerations, uniqueness and exhaustiveness of the four grades.
 
 We use the grading of Ezio99 and the method of [Round 11](ROUND11.md).
 The seven rows for grade three are the existing [Round 12](ROUND12.md)
-certificate. The new bound here is 57 for grade five. The sum is 160.
+certificate. The grade-five certificate gives 57. The sum is 160.
 The equality example is the three-center construction in [graded_blowup.py](../code/graded_blowup.py).
 Its three clusters have sizes 64, 64 and 32. The direct check tests every
 one of the 669,920 triangles and attains all four grade bounds simultaneously.
