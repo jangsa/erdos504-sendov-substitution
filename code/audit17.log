@@ -4,4 +4,4 @@ All 1,276,003 unordered pairs classified, 251,515 incompatible.
 Checked 1,020 translated groups and 181,356 pair weights.
 Checked 1,598 diagonals and 2,048,976 directed compatible pairs.
 L = 3,518,705,752,395,453, D = 23,830,541,249,999, 148 D - L = 8,214,352,604,399.
-Grade-five cap 148, conditional total 321.
+Grade-five cap 148. The endpoint check is separate.

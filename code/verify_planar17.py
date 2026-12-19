@@ -21,7 +21,7 @@ def backward(value):
     return (value >> 1) | ((value & 1) << (P - 1))
 
 
-def candidates():
+def candidates(grade=5):
     for g in range(1 << P):
         if g & forward(g):
             continue
@@ -38,7 +38,7 @@ def candidates():
             # Here FULL // 3 has ones on the odd ticks.
             x = (b | (g & ~backward(b))) ^ (FULL // 3)
             h = x ^ forward(x) ^ 1  # complement on wrapping
-            if h.bit_count() == 5:
+            if h.bit_count() == grade:
                 yield x, h, g, b
             if sub == 0:
                 break

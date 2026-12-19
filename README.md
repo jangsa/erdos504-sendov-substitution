@@ -9,7 +9,7 @@ Sean Hiseman, 3 December 2026; addendum (Section 9) 6 December 2026. **Partial r
 Let α_N be the infimum, over N-point sets in the plane, of the largest angle formed by three of the points ([Erdős Problem #504](https://www.erdosproblems.com/504), Blumenthal's minimax angle problem).
 
 - **Sendov (1995)** gave a formula for every N. Its lower bound depends on his Lemma 4.1, whose published proof is incomplete.
-- **What is still open.** After recent work by others, the lower bound was open exactly in the band 2^(n−1)+2^(n−3) < N ≤ 3·2^(n−2), for n ≥ 6. This work settles n = 6 and, in the addendum, n = 7. The [width-15 computation](notes/WIDTH15.md) settles n = 8. The general problem remains open for n ≥ 9.
+- **What is still open.** After recent work by others, the lower bound was open exactly in the band 2^(n−1)+2^(n−3) < N ≤ 3·2^(n−2), for n ≥ 6. This work settles n = 6 and, in the addendum, n = 7. The [width-15 computation](notes/WIDTH15.md) settles n = 8. For n = 9, see the proposed [computer-assisted planar proof](notes/PLANAR17.md), which builds on the December 17 arguments of Hamilton et al. The general second band remains open.
 - **The reduction.** A Lean-verified discretization reduces that band to a combinatorial bound L(2m+1) ≤ 5·2^(m−2) on direction labelings D(K), with K = 2m+1 = 2n−1.
 
 ## Results
@@ -25,7 +25,7 @@ Let α_N be the infimum, over N-point sets in the plane, of the largest angle fo
 | The weighted inequality, grade by grade, for every configuration with **at most seven odd arcs**, at every K and with any number of centers (addendum) | proof, with exact rational LP certificates for e = 2, 3 |
 | [One saturated center, at most ten centers, or a star in five consecutive ticks](notes/SATURATED.md) | direct weighted bound using the order and paired signs |
 | [**L(15) = 160**, hence **α_N = 7π/8 for 161 ≤ N ≤ 192**](notes/WIDTH15.md) | independent SAT check of all four bounds previously proved by [metavert-io](https://github.com/metavert-io/erdos-504) |
-| [Planar bound of 321 at n = 9](notes/PLANAR17.md) | conditional on Hamilton et al.’s written lift and grade bounds, with an integer certificate for grade five using pair and triple constraints |
+| [**α(N) = 8π/9 for 321 ≤ N ≤ 512**](notes/PLANAR17.md) | written geometric proof and finite checks, including an integer certificate for grade five and [incompatible equality cases](notes/ENDPOINTS17.md) |
 | [Total weight bound for at most fifteen odd arcs](notes/WIDTH15.md#contraction-at-any-unused-line-class) | contraction at an unused class and the finite results for K ≤ 15 |
 | Pairwise (two-center) arguments cannot go further: at nine odd arcs the exact pairwise model allows 21 points at K = 9 (addendum) | exact CP-SAT optimum |
 | Natural induction lemmas refuted: Lemma B, S′, Lemma DS, adjacent and all-pairs two-colourings | explicit configurations: D(7) on 7 points, D(9) on 12, D(33) on 165 and 264, D(501) on 1,993,479 |

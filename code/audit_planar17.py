@@ -231,7 +231,7 @@ def main():
     print(f"L = {L:,}, D = {D:,}, 148 D - L = {148*D-L:,}.")
     check((L, D) == (3518705752395453, 23830541249999), "certificate constants changed")
     check(D > 0 and 148*D > L, "insufficient margin")
-    print(f"Grade-five cap 148, conditional total 321.")
+    print(f"Grade-five cap 148. The endpoint check is separate.")
 
 
 if __name__ == "__main__":
