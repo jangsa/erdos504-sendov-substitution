@@ -1,0 +1,6 @@
+All 1,276,003 unordered pairs classified, 251,515 incompatible.
+18,425 conditional groups, 18,922,904 translated triple tests.
+194,718 passed the pair test. None passed any of the six order tests.
+Checked 1,598 diagonals and 2,048,976 directed compatible pairs.
+L = 639,647,296,516, D = 4,294,161,838, 149 D - L = 182,817,346.
+Grade-five cap 149, conditional total 322.
