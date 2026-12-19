@@ -1,6 +1,6 @@
 # The second band at n = 9
 
-Assuming the December 17 written results of Hamilton et al., every planar set with all angles strictly below 8π/9 has at most **322 points**. Thus α(N) = 8π/9 for 323 ≤ N ≤ 512, using [Szekeres’s upper construction](https://github.com/metavert-io/erdos-504/blob/main/note/NOTE.md#2-what-theorem-1-rests-on). This argument leaves 321–322 open and does not establish the same cap for arbitrary direction labelings. It relies on the [off-Lean archive][archive] and the integer check below. It has no end-to-end Lean certificate.
+Assuming the December 17 written results of Hamilton et al., every planar set with all angles strictly below 8π/9 has at most **321 points**. Thus α(N) = 8π/9 for 322 ≤ N ≤ 512, using [Szekeres’s upper construction](https://github.com/metavert-io/erdos-504/blob/main/note/NOTE.md#2-what-theorem-1-rests-on). In the second band at n = 9, only N = 321 remains open. A strict set of that size would have to give exactly 17, 133, 148 and 23 copies, respectively, in grades 1, 3, 5 and 7. Since each site contributes at least one copy, equality would also force exactly one copy per site. The argument requires the geometric lift and does not establish the same cap for arbitrary direction labelings. It relies on the [off-Lean archive][archive] and the integer check below. It has no end-to-end Lean certificate.
 
 ## Using one and the same planar lift
 
@@ -30,19 +30,31 @@ For a directed pair u,v take the possible crossings d from the pair test above. 
 
 The compatibility rule is invariant under simultaneous cyclic shifts of the two normalized masks. The 1,598 candidates split into 94 orbits of size 17. Sort the tuples (x,h,g,b) as nonnegative integers with tick 0 the least significant bit. Choose the first tuple in each orbit, in that order. Let index 94s+i denote representative i shifted forward by s ticks, starting at i = s = 0.
 
-[The first file](../code/vectors17.txt) gives a vector v of length 1,598 for each representative i. Advancing both masks of a word by one tick shifts its vector cyclically left by 94 entries. [The second file](../code/groups17.txt) lists rows consisting of an anchor i, a nonnegative integer weight w, and a group C of indices. For each row the [checker](../code/verify_planar17.py) verifies that if i is selected then at most one member of C may be selected. Indeed, for any pair in C distinct from i, the [triple test](../code/triples17.py) must exclude that pair together with i. For a pair including i the pair test must exclude the pair.
+Suppose there are at least 149 copies of grade five. Retain a subset S of exactly r = 149 of them. We build a symmetric integer matrix A such that its sum over S × S must be nonnegative.
 
-For the shifted index a = 94s+i, translate all rows of i forward by s ticks. Write C+s for the set of indices obtained by rotating each member of C by s ticks. Define
+* [The vector file](../code/vectors17.txt) gives a vector v of length 1,598 for each representative i. Advancing a word one tick shifts its vector cyclically left by 94 entries.
+* [The conditional inequalities](../code/groups17.txt) list rows consisting of an anchor i, a nonnegative integer weight w, and a group C of indices. For each row the [checker](../code/verify_planar17.py) verifies that if i is selected then at most one member of C may be selected. For any two members of C distinct from i, the [triple test](../code/triples17.py) must exclude that pair together with i. For a pair including i, the pair test must exclude the pair.
 
-    P(a,b) = ∑_{rows of i} w (1[b ∈ C+s] − 1[b = a])
-    A(a,b) = ⟨v(a),v(b)⟩ − P(a,b) − P(b,a).
+For a = 94s+i, write C+s for the set of indices obtained by rotating each member of C by s ticks. Define
 
-For each a in a selected family S, summing P(a,b) over b ∈ S gives a nonpositive value since each translated group associated to a meets S at most once. Thus the sum of A over S × S is at least the squared norm of the sum of the vectors, hence nonnegative. The adjusted entries A are invariant under simultaneous shifts. The [integer check](../code/planar17.log) tests all 18,425 conditional inequalities, every diagonal orbit and all 120,528 ordered compatible pairs up to rotation. It verifies the following bounds.
+    P(a,b) = ∑_{rows of i} w (1[b ∈ C+s] − 1[b = a]).
 
-* Each diagonal entry is at most L = 639,647,296,516.
-* Each compatible entry is at most −D = −4,294,161,838.
+For each a in S, summing P(a,b) over b ∈ S gives a nonpositive value since each translated group associated to a meets S at most once.
 
-For a family of r distinct copies, 0 ≤ rL − r(r−1)D. Since 149D − L = 182,817,346 > 0, we have r ≤ 149. This gives the asserted total bound 17+133+149+23 = 322.
+[The remaining data](../code/products17.txt) start with one signed integer e per representative, extended by e(94s+i) = e(i). The next 60 lines list groups C of indices. The checker directly verifies that every such group has no compatible pair. Hence each translate C+t also meets S in at most one member. Take the list of all 1,020 translated groups. For groups B,C from this list the remaining rows specify a symmetric nonnegative matrix F. A row i,j,s,w adds w to F on group i translated by t and group j translated by t+s for every t modulo 17. Group indices start at zero.
+
+Set u(B,a) = r·1[a ∈ B] − 1. Its sum over a ∈ S is nonpositive. Thus each product u(B,a)u(C,b) has nonnegative sum over S × S. Finally the sum of 2r·e(a)·1[a=b] − e(a) − e(b) over S × S is exactly zero. Together these give the desired matrix
+
+    A(a,b) = r² (⟨v(a),v(b)⟩ − P(a,b) − P(b,a)
+                 + 2r·e(a)·1[a=b] − e(a) − e(b))
+             + ∑_{B,C} F(B,C) u(B,a) u(C,b).
+
+Its sum over S × S is at least r² times the squared norm of the sum of the vectors. Entries are invariant under simultaneous shifts. The [integer check](../code/planar17.log) tests all 23,057 conditional inequalities, every diagonal orbit and all 120,528 ordered compatible pairs up to rotation.
+
+* Each diagonal entry is at most L = 3,518,705,752,395,453.
+* Each compatible entry is at most −D = −23,830,541,249,999.
+
+Consequently 0 ≤ ∑_{a,b∈S} A(a,b) ≤ rL − r(r−1)D. This is impossible because 148D − L = 8,214,352,604,399 > 0. Hence grade five contributes at most 148 copies, giving 17+133+148+23 = 321.
 
 The vectors were found using semidefinite optimization with cyclic symmetry, followed by rounding. No assertion about convergence or numerical precision is needed. Run this command from the repository root with Python 3.10 or newer. It needs only the standard library.
 

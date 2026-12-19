@@ -25,7 +25,7 @@ Let α_N be the infimum, over N-point sets in the plane, of the largest angle fo
 | The weighted inequality, grade by grade, for every configuration with **at most seven odd arcs**, at every K and with any number of centers (addendum) | proof, with exact rational LP certificates for e = 2, 3 |
 | [One saturated center, at most ten centers, or a star in five consecutive ticks](notes/SATURATED.md) | direct weighted bound using the order and paired signs |
 | [**L(15) = 160**, hence **α_N = 7π/8 for 161 ≤ N ≤ 192**](notes/WIDTH15.md) | independent SAT check of all four bounds previously proved by [metavert-io](https://github.com/metavert-io/erdos-504) |
-| [Planar bound of 322 at n = 9](notes/PLANAR17.md) | conditional on Hamilton et al.’s written lift and grade bounds, with an integer certificate for grade five using pair and triple constraints |
+| [Planar bound of 321 at n = 9](notes/PLANAR17.md) | conditional on Hamilton et al.’s written lift and grade bounds, with an integer certificate for grade five using pair and triple constraints |
 | [Total weight bound for at most fifteen odd arcs](notes/WIDTH15.md#contraction-at-any-unused-line-class) | contraction at an unused class and the finite results for K ≤ 15 |
 | Pairwise (two-center) arguments cannot go further: at nine odd arcs the exact pairwise model allows 21 points at K = 9 (addendum) | exact CP-SAT optimum |
 | Natural induction lemmas refuted: Lemma B, S′, Lemma DS, adjacent and all-pairs two-colourings | explicit configurations: D(7) on 7 points, D(9) on 12, D(33) on 165 and 264, D(501) on 1,993,479 |

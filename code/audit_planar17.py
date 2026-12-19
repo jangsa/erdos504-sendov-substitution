@@ -116,7 +116,7 @@ def read_groups(n, N):
         check(i not in group, "certificate requires non-anchor groups")
         rows.append((i, weight, group))
         total[i] += weight
-    check(len(rows) == 18425, "group count")
+    check(len(rows) == 23057, "group count")
     return rows, max(total)
 
 
@@ -156,7 +156,7 @@ def triples(rows, shifts, labels, good):
 
 def evaluate(ws, n, rows, bound, shifts):
     N = len(ws)
-    limit = 10**6
+    limit = 10**5
     raw = [list(map(int, line.split()))
            for line in Path(__file__).with_name("vectors17.txt").read_text().splitlines()]
     check(len(raw) == n and all(len(row) == N for row in raw), "vector dimensions")
@@ -176,6 +176,45 @@ def evaluate(ws, n, rows, bound, shifts):
     return vectors @ vectors.T - penalty - penalty.T
 
 
+
+def adjust(A, shifts, good, group_bound):
+    """Compute the bilinear form directly on translated indicator vectors."""
+    r = 149
+    N = len(A)
+    n = N // len(shifts)
+    raw = [list(map(int, line.split()))
+           for line in Path(__file__).with_name("products17.txt").read_text().splitlines()]
+    coeff = raw.pop(0)
+    check(len(coeff) == n, "row count")
+    m = 60
+    groups, entries = raw[:m], raw[m:]
+    check(len(groups) == m, "unconditional group count")
+    for i, j, s, w in entries:
+        check(0 <= i < m and 0 <= j < m and 0 <= s < P and w >= 0, "pair entry")
+    mass = P * sum(row[3] for row in entries)
+    # Every component of each indicator has magnitude at most r. The
+    # following Python integer bound also covers both matrix products
+    # and the row corrections in any order of summation.
+    bound = N * 10**10 + 2 * group_bound + mass + (2*r+2) * max(map(abs, coeff))
+    check(bound * r**2 < 2**63, "int64 may overflow in the adjustment")
+    W = np.zeros((m*P, m*P), dtype=np.int64)
+    B = np.full((m*P, N), -1, dtype=np.int64)
+    u = np.zeros(N, dtype=np.int64)
+    for t, perm in enumerate(shifts):
+        u[perm[:n]] = coeff
+        for i, j, s, w in entries:
+            W[m*t+i, m*((t+s) % P)+j] += w
+        for i, group in enumerate(groups):
+            check(all(0 <= v < N for v in group) and len(set(group)) == len(group),
+                  "invalid group")
+            idx = perm[group]
+            check(not good[np.ix_(idx, idx)].any(), "group contains a compatible pair")
+            B[t*m+i, idx] += r
+    check(np.array_equal(W, W.T) and int(W.sum()) == mass, "pair weights")
+    print(f"Checked {m*P:,} translated groups and {P*len(entries):,} pair weights.")
+    return r*r*(A + np.diag(2*r*u) - u[:, None] - u[None, :]) + B.T @ W @ B
+
+
 def main():
     ws, n = candidates()
     labels, good = crossings(ws)
@@ -184,14 +223,15 @@ def main():
     rows, bound = read_groups(n, len(ws))
     triples(rows, shifts, labels, good)
     A = evaluate(ws, n, rows, bound, shifts)
+    A = adjust(A, shifts, good, bound)
     check(np.array_equal(A, A.T), "adjusted matrix should be symmetric")
     L = int(A.diagonal().max())
     D = -int(A[good].max())
     print(f"Checked {len(ws):,} diagonals and {np.count_nonzero(good):,} directed compatible pairs.")
-    print(f"L = {L:,}, D = {D:,}, 149 D - L = {149*D-L:,}.")
-    check((L, D) == (639647296516, 4294161838), "certificate constants changed")
-    check(D > 0 and 149*D > L, "insufficient margin")
-    print(f"Grade-five cap {1+L//D}, conditional total {17+133+1+L//D+23}.")
+    print(f"L = {L:,}, D = {D:,}, 148 D - L = {148*D-L:,}.")
+    check((L, D) == (3518705752395453, 23830541249999), "certificate constants changed")
+    check(D > 0 and 148*D > L, "insufficient margin")
+    print(f"Grade-five cap 148, conditional total 321.")
 
 
 if __name__ == "__main__":
