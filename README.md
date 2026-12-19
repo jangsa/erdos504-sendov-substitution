@@ -26,6 +26,7 @@ Let α_N be the infimum, over N-point sets in the plane, of the largest angle fo
 | [One saturated center, at most ten centers, or a star in five consecutive ticks](notes/SATURATED.md) | direct weighted bound using the order and paired signs |
 | [**L(15) = 160**, hence **α_N = 7π/8 for 161 ≤ N ≤ 192**](notes/WIDTH15.md) | independent SAT check of all four bounds previously proved by [metavert-io](https://github.com/metavert-io/erdos-504) |
 | [**α(N) = 8π/9 for 321 ≤ N ≤ 512**](notes/PLANAR17.md) | written geometric proof and finite checks, including an integer certificate for grade five and [incompatible equality cases](notes/ENDPOINTS17.md) |
+| [Strict third-grade bound for k ≥ 6](notes/THIRD_STRICT.md) | a hand proof for planar word families with a fall at every tick, a necessary condition for exceeding the proposed total |
 | [Total weight bound for at most fifteen odd arcs](notes/WIDTH15.md#contraction-at-any-unused-line-class) | contraction at an unused class and the finite results for K ≤ 15 |
 | Pairwise (two-center) arguments cannot go further: at nine odd arcs the exact pairwise model allows 21 points at K = 9 (addendum) | exact CP-SAT optimum |
 | Natural induction lemmas refuted: Lemma B, S′, Lemma DS, adjacent and all-pairs two-colourings | explicit configurations: D(7) on 7 points, D(9) on 12, D(33) on 165 and 264, D(501) on 1,993,479 |
@@ -75,6 +76,7 @@ The scripts need Python 3. The SAT-based ones also need [python-sat](https://pys
 ## Credits
 
 **Other people's work used here.**
+- The width-17 planar argument builds on the [December 17 archive of Hamilton et al.](https://github.com/hamiltoneyeinc/erdos504-lean/tree/a0f6c9d307c52d201c2ae660c332c254412e5a05/advancements-202612), especially SplitCode, Inner §§1–2, Front, Filter, SignStrips and ThirdLayer.
 - The geometric reduction and the first-band proof are by dynamicwebpaige: [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents) PRs #174901 and #159027.
 - The clique idea used in `cegar.py` is due to luizfneves404.
 - The grading and the grade-wise conjecture used in the addendum are due to Ezio99: [sendov-second-band](https://github.com/Ezio99/sendov-second-band).

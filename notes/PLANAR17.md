@@ -17,11 +17,21 @@ The [geometric sweep](SWEEP17.md) gives either at most 256 points or one distinc
 
 If G₅ ≤ 147, the sum is at most 17 + 133 + 147 + 23 = 320. If G₅ = 148, [the endpoint argument](ENDPOINTS17.md) gives G₃ ≤ 132, so the sum is again at most 320. Independently, [the top layer check](TOP17.md) gives G₇ ≤ 22 in this latter case, which also suffices.
 
+There is also a [separate argument for every k ≥ 6](THIRD_STRICT.md). A grade above its conjectured bound forces the third grade strictly below its bound. Here k = 8, so reaching 148 in grade five forces at most 132 in grade three. The finite checks below do not depend on this argument.
+
 For completeness, [Szekeres’s upper construction](https://github.com/metavert-io/erdos-504/blob/main/note/NOTE.md#2-what-theorem-1-rests-on) can be used as follows. In the complex plane take the 512 sums
 
     ∑_{j=0}^8 bⱼ εʲ exp(iπj/9),    bⱼ ∈ {0,1}.
 
 For sufficiently small positive ε the first differing digit determines the limiting direction of each difference, and all points are distinct. Two rays at one vertex whose first differing indices agree have the same leading sign and therefore limiting angle zero. With different indices their limiting lines are distinct multiples of π/9 apart, so the limiting angle is at most 8π/9. There are finitely many triples. Taking any N of these points and sending ε to zero bounds the infimum of the largest angle from above. The strict-set bound gives the matching lower bound for N ≥ 321.
+
+## Sharpness of 320
+
+The three-block example of [graded_blowup.py](../code/graded_blowup.py) has a direct planar realization in the limit. Measure bearings in units of θ = π/17. Place the block centers at (0,0), (1,0) and (1/2, tan(θ)/2). The first-to-second, first-to-third and second-to-third bearings are respectively 0, 1 and 16. Use the lists of internal directions
+
+    (3,5,7,9,11,13,15),   (2,4,6,8,10,12,14),   (3,5,7,9,11,13).
+
+Inside each block add all binary sums of its unit direction vectors with respective coefficients ε, ε², … as in the upper construction. There are 128 + 128 + 64 = 320 points. At each vertex the two external bearings approach the corresponding center bearings. The limiting internal lines are separated from each other and from the external lines by at least two units modulo 17. Two rays using the same internal line have the same leading sign, and two external rays approach angles at most 15 units apart. Thus every limiting angle is at most 15π/17, strictly below 8π/9. For example take ε = 1/1024. An internal difference has remainder at most 1/1023 times the leading length. For an external difference the perturbation is at most 2/1023 and the center separation is at least 1/2. Each ray is therefore within arcsin(4/1023) of its limiting bearing. Twice this is less than π/153, the margin between the two angle bounds. This gives a strict set of 320 points.
 
 ## Words and the pair test
 
